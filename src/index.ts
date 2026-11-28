@@ -1,3 +1,2 @@
-export * from "./animate.js";
+export * from "./index.core.js";
 export * from "./easing.js";
-export * from "./tween.js";

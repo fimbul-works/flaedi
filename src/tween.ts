@@ -7,13 +7,11 @@ import type { AnimationFunction } from "./types.js";
  * @param {(t: number) => number} easing - Easing function
  * @returns {AnimationFunction} Tweening function, which optionally accepts the current delta in milliseconds, and reurns the current progress.
  */
-function createTween(durationMs: number, easing = (t: number) => t): AnimationFunction {
+export function createTween(durationMs: number, easing = (t: number) => t): AnimationFunction {
   let current = 0;
   return (deltaMs: number) => {
     current += deltaMs;
-    if (current >= durationMs) {
-      return 1;
-    }
+    current = Math.max(0, Math.min(1, durationMs));
     return easing(current / durationMs);
   };
 }
@@ -66,6 +64,9 @@ export function tween<T, K extends keyof T = keyof T>(
     stop: () => {
       stopRef();
       resolveRef();
+    },
+    get duration() {
+      return durationMs;
     },
   });
 }

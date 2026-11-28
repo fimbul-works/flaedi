@@ -1,9 +1,17 @@
-import { defineConfig } from "tsdown";
+import { defineConfig, type UserConfig } from "tsdown";
 
-export default defineConfig([
-  {
+const entryPoints: Record<string, string> = {
+  "flaedi.full": "src/index.ts",
+  "flaedi.core": "src/index.core.ts",
+  easing: "src/easing.ts",
+  animate: "src/animate.ts",
+  tween: "src/tween.ts",
+};
+
+export default defineConfig(
+  Object.entries(entryPoints).map(([key, entry]) => ({
     entry: {
-      flaedi: "src/index.ts",
+      [key]: entry,
     },
     platform: "browser",
     format: ["esm"],
@@ -19,5 +27,6 @@ export default defineConfig([
         attachDebugInfo: "none",
       },
     },
-  },
-]);
+    outputOptions: {},
+  })) as UserConfig,
+);
