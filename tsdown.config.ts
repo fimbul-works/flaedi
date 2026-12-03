@@ -20,13 +20,12 @@ export default defineConfig(
     treeshake: true,
     outDir: "bundles",
     inputOptions: {
-      optimization: {
-        inlineConst: false,
-      },
       experimental: {
         attachDebugInfo: "none",
       },
     },
-    outputOptions: {},
+    define: {
+      "typeof window": JSON.stringify("object")
+    }
   })) as UserConfig,
 );

@@ -1,7 +1,7 @@
 {
   "name": "@fimbul-works/flaedi",
   "description": "TypeScript animation engine in a kilobyte-sized package",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "type": "module",
   "private": false,
   "license": "MIT",
@@ -38,15 +38,17 @@
   },
   "files": [
     "dist",
+    "docs",
     "README.md",
     "LICENSE"
   ],
   "sideEffects": false,
   "scripts": {
-    "build": "rm -rf dist && pnpm build:esm && pnpm build:cjs",
+    "build": "rm -rf dist && pnpm build:esm && pnpm build:cjs && pnpm build:docs",
     "build:esm": "tsc -p tsconfig.json",
     "build:cjs": "tsc -p tsconfig.cjs.json && echo '{\"type\":\"commonjs\"}' > dist/cjs/package.json",
     "build:bundles": "tsdown",
+    "build:docs": "typedoc",
     "build:all": "pnpm build && pnpm build:bundles && pnpm sizes",
     "format": "npx biome format --write src",
     "test": "vitest",
@@ -54,10 +56,12 @@
     "prepublishOnly": "npm run build"
   },
   "devDependencies": {
-    "@biomejs/biome": "^1.9.4",
-    "@fimbul-works/bundle-size": "link:../bundle-size",
-    "tsdown": "^0.22.14",
-    "typescript": "^5.9.3",
-    "vitest": "^4.1.12"
+    "@biomejs/biome": "^2.6.10",
+    "@fimbul-works/bundle-size": "^2.0.0",
+    "tsdown": "^0.23.8",
+    "typedoc": "^0.28.20",
+    "typedoc-plugin-markdown": "^4.14.1",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
   }
 }

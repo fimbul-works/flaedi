@@ -4,7 +4,7 @@ import type { AnimationFunction } from "./types.js";
 const animations = new Set<AnimationFunction>();
 
 /** ID of the current animation frame */
-let animationFrameId: number | null = null;
+let animationFrameId: number;
 
 /** Time of the last frame */
 let lastFrameTime = 0;
@@ -12,10 +12,10 @@ let lastFrameTime = 0;
 /** Animation frame callback */
 const animateFrame = (now: number) => {
   animationFrameId = requestAnimationFrame(animateFrame);
-  if (lastFrameTime === 0) {
+  if (!lastFrameTime) {
     lastFrameTime = now;
   }
-  const deltaMs = lastFrameTime ? now - lastFrameTime : 0;
+  const deltaMs = now - lastFrameTime;
   lastFrameTime = now;
   let t = 0;
   animations.forEach((fn) => {
@@ -48,7 +48,7 @@ export function animate(callback: AnimationFunction): () => void {
 function stopAnimation(callback: AnimationFunction) {
   animations.delete(callback);
   if (animations.size === 0) {
-    cancelAnimationFrame(animationFrameId as number);
+    cancelAnimationFrame(animationFrameId);
     lastFrameTime = 0;
   }
 }

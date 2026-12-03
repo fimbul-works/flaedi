@@ -101,6 +101,10 @@ At its heart, **flaedi** manages a single `Set` of active animation functions. W
 
 The `tween` function is generic and type-safe. It can target any object with a numeric property.
 
+## Documentation
+
+For full type signatures and module documentation, refer to the generated [API documentation](docs/API.md).
+
 ## License
 
 MIT License - See [LICENSE](LICENSE) file for details.

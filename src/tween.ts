@@ -8,11 +8,11 @@ import type { AnimationFunction } from "./types.js";
  * @returns {AnimationFunction} Tweening function, which optionally accepts the current delta in milliseconds, and reurns the current progress.
  */
 export function createTween(durationMs: number, easing = (t: number) => t): AnimationFunction {
-  let current = 0;
+  let t = 0;
   return (deltaMs: number) => {
-    current += deltaMs;
-    current = Math.max(0, Math.min(1, durationMs));
-    return easing(current / durationMs);
+    t += deltaMs;
+    t = Math.max(0, Math.min(1, durationMs));
+    return easing(t / durationMs);
   };
 }
 
@@ -38,6 +38,8 @@ export function tween<T, K extends keyof T = keyof T>(
 ): Promise<void> & { stop: () => void } {
   // SSR Guard
   if (typeof window === "undefined") {
+    // Set the property to the target value immediately
+    object[property] = to as T[K];
     const noop = Object.assign(Promise.resolve(), { stop: () => {} });
     return noop;
   }
@@ -49,10 +51,9 @@ export function tween<T, K extends keyof T = keyof T>(
 
   const promise = new Promise<void>((resolve) => {
     resolveRef = resolve;
-    stopRef = animate((deltaMs: number) => {
+    stopRef = animate((deltaMs) => {
       const t = tweenFn(deltaMs);
-      object[property] = (from + (to - from) * t) as any;
-
+      object[property] = (from + (to - from) * t) as T[K];
       if (t >= 1) {
         resolve();
       }
